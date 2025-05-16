@@ -5,6 +5,10 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+
+use function Laravel\Prompts\alert;
+
 class loginController extends Controller
 {
     /**
@@ -19,7 +23,7 @@ class loginController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-   public function showRegisterForm()
+    public function showRegisterForm()
     {
         return view('/user/register'); // Blade file: resources/views/user/register.blade.php
     }
@@ -29,11 +33,12 @@ class loginController extends Controller
 
 
         User::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => bcrypt($request->password), // mã hóa mật khẩu
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => bcrypt($request->password), // mã hóa mật khẩu\
+            'role' => 1
         ]);
-          // 3. Redirect hoặc thông báo
+        // 3. Redirect hoặc thông báo
         return redirect('/user/register')->with('success', 'Đăng ký thành công!');
     }
 
@@ -44,8 +49,21 @@ class loginController extends Controller
     {
         //
 
-        $request = $request->all();
-        dd($request);
+        $data_login = [
+            'email' => $request->email,
+            'password' => $request->password,
+        ];
+        if (Auth::attempt($data_login)) {
+            $user = Auth::user();
+            $request->session()->regenerate(); // Ngăn session hijack
+
+            if ($user->role == 0) {
+                return redirect('/Admin/Dashcode');
+            } else {
+                return redirect('/user/login')->with('error', 'Bạn không có quyền truy cập!');
+            }
+        }
+        //dd($request);
     }
 
     /**

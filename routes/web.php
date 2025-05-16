@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -15,6 +16,11 @@ Route::middleware('auth')->prefix('Admin')->group(function () {
     Route::get('/Dashcode', [App\Http\Controllers\PostApiController::class, 'index_dash'])->name('admin.dashboard');
     // Route::get('/users', [App\Http\Controllers\PostApiController::class, 'users'])->name('admin.users');
     // Thêm các route admin khác ở đây
+
+    Route::post('/logout', function(){
+        Auth::logout();
+        return redirect('/Admin/Dashcode');
+    })->name('logout');
 });
 
 Route::get('/user/login', [App\Http\Controllers\admin\loginController::class, 'showLoginForm'])->name('login');

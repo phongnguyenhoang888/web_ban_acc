@@ -34,6 +34,12 @@
 
 <div class="card bg-white">
   <h3 class="text-center mb-4">Đăng nhập</h3>
+  @if(session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
   <form method="POST" >
     @csrf
     <div class="mb-3">
