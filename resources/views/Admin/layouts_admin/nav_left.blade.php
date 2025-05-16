@@ -66,8 +66,8 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                        <form action="" method="POST">
-                            @csrf <!-- Bắt buộc để bảo mật -->
+                        <form action="{{route('logout')}}" method="POST">
+                            @csrf 
                             <button  type="submit">Logout</button>
                         </form>
                         </li>
