@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đăng ký</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
   <style>
     body {
       background: linear-gradient(135deg, #6e8efb, #a777e3);
@@ -31,7 +33,21 @@
   </style>
 </head>
 <body>
-@if (session('success'))
+
+<!-- @if ($errors->any())
+  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <ul class="mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+@endif -->
+
+<div class="card bg-white">
+  <h3 class="text-center mb-4">Đăng ký</h3>
+  @if (session('success'))
   <div class="alert alert-success alert-dismissible fade show" role="alert">
     {{ session('success') }}
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -45,19 +61,6 @@
   </div>
 @endif
 
-@if ($errors->any())
-  <div class="alert alert-warning alert-dismissible fade show" role="alert">
-    <ul class="mb-0">
-      @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-      @endforeach
-    </ul>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
-@endif
-
-<div class="card bg-white">
-  <h3 class="text-center mb-4">Đăng ký</h3>
   <form method="POST">
     @csrf 
     <div class="mb-3">
