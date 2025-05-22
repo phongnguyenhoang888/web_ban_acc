@@ -21,6 +21,12 @@ Route::middleware('auth')->prefix('Admin')->group(function () {
         Auth::logout();
         return redirect('/Admin/Dashcode');
     })->name('logout');
+
+    // product admin 
+    Route::get('/Create_Product',[App\Http\Controllers\admin\ProductController::class, 'create'])->name(name: 'create.product');
+    Route::post('/Create_Product', [App\Http\Controllers\admin\ProductController::class, 'insert']);
+
+    Route::get('/index_product', [App\Http\Controllers\admin\ProductController::class, 'index'])->name(name: 'product');
 });
 
 Route::get('/user/login', [App\Http\Controllers\admin\loginController::class, 'showLoginForm'])->name('login');
