@@ -72,9 +72,14 @@ class loginController extends Controller
             if ($user->role == 0) {
                 return redirect('/Admin/Dashcode');
 
-            } else {
+            }if($user->role == 1 ){
+                 return redirect('/Fe/home');
+            }
+             else {
                 return redirect('/user/login')->with('error', 'Bạn không có quyền truy cập!');
             }
+        }else{
+            return redirect('/user/login')->with('error', 'Sai mk or Tai Khoan');
         }
         //dd($request);
     }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBAY - Bán Tài Khoản Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+
+@include('Fe.layout_fe.header')
+
+  <!-- Main content -->
+<main class="container mx-auto px-6 py-8 flex max-w-6xl min-h-[500px]">
+  <!-- Menu trái: chiếm khoảng 1/4 chiều rộng -->
+   
+
+        @include('Fe.layout_fe.aside_left')
+
+        @yield('content')
+       
+
+  <!-- Nội dung chính bên phải: chiếm 3/4 chiều rộng -->
+  
+  
+</main>
+  @include('Fe.layout_fe.uudai')
+  @include('Fe.layout_fe.tintuc')
+ @include('Fe.layout_fe.footer')
+
+</body>
+</html>

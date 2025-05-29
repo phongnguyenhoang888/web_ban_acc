@@ -87,6 +87,10 @@ class ProductController extends Controller
     public function show(string $id)
     {
         //
+        // dd($id);
+        $data = product::where('id', $id)->first();
+        return view('/Admin/XemProduct');
+        // dd($data);
     }
 
     /**

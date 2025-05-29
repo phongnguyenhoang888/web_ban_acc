@@ -170,7 +170,7 @@
                         <td>{{ $value->created_at->format('d/m/Y') }}</td>
 
                         <td class="actions">
-                            <button class="btn-view" title="Xem">Xem</button>
+                            <a href="{{ url('/Admin/XemProduct', $value->id) }}"><button class="btn-view" title="Xem">Xem</button></a>
                             <button class="btn-edit" title="Sửa">Sửa</button>
                             <button class="btn-delete" title="Xóa"
                                 onclick="if(confirm('Bạn có chắc muốn xóa?')) alert('Xóa thành công');">Xóa</button>
