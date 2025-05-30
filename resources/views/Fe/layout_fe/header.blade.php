@@ -55,6 +55,7 @@
             <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Đăng xuất</button>
         </form>
          <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Giỏ hàng</button>
+         <a href="{{ url('/Fe/mail/emails') }}"><button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">sendmail</button></a>
     @endif
 
    

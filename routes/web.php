@@ -40,13 +40,18 @@ Route::get('/user/register', [App\Http\Controllers\admin\loginController::class,
 Route::post('/user/register', [App\Http\Controllers\admin\loginController::class, 'post_regis']);
 
 
-
 Route::get('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'index']);
+
+Route::get('/Fe/mail/emails',[App\Http\Controllers\MailController::class, 'index']);
+Route::get('/Fe/mail/email_nguoidung',[App\Http\Controllers\MailController::class, 'index2']);
+
+Route::post('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'regmaikl']);
+
+
+
 
 
 Route::middleware(['auth', 'user'])->prefix('Fe')->group(function () {
-
-
     // log out trang FE
    Route::post('/logout', function(){
         Auth::logout();
@@ -54,4 +59,6 @@ Route::middleware(['auth', 'user'])->prefix('Fe')->group(function () {
     })->name('log');
 
 
-    });
+
+
+});

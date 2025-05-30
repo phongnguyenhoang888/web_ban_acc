@@ -6,28 +6,22 @@
           Nhập email của bạn để không bỏ lỡ các chương trình khuyến mãi hấp dẫn.
         </p>
 
-        <form
-          id="newsletter-form"
-          class="flex flex-col sm:flex-row justify-center gap-4"
-        >
+        <form id="newsletter-form" method="POST"  class="flex flex-col sm:flex-row justify-center gap-4">
+        @csrf
           <input
-            type="email"
+            type="email" name="email"
             placeholder="Nhập email của bạn"
             required
-            class="px-4 py-3 rounded text-gray-800 focus:outline-none"
-          />
-          <button
-            type="submit"
-            class="bg-yellow-400 text-indigo-900 font-semibold px-6 py-3 rounded hover:bg-yellow-500 transition"
-          >
-            Đăng ký
-          </button>
+            class="px-4 py-3 rounded text-gray-800 focus:outline-none"/>
+          <button type="submit" name="submit_item" class="bg-yellow-400 text-indigo-900 font-semibold px-6 py-3 rounded hover:bg-yellow-500 transition">Đăng ký</button>
         </form>
 
         <p id="newsletter-message" class="mt-4"></p>
       </div>
     </section>
 
+
+    
 <footer class="bg-gray-900 text-gray-300 pt-10 pb-6">
   <div class="container mx-auto px-6 max-w-6xl">
     <div class="flex flex-col md:flex-row md:justify-between md:space-x-12">
