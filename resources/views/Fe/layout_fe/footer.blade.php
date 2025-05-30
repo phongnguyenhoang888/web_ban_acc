@@ -10,14 +10,15 @@
           id="newsletter-form"
           class="flex flex-col sm:flex-row justify-center gap-4"
         >
+        @csrf
           <input
-            type="email"
+            type="email" name="email"
             placeholder="Nhập email của bạn"
             required
             class="px-4 py-3 rounded text-gray-800 focus:outline-none"
           />
           <button
-            type="submit"
+            type="submit" name="submit_teen"
             class="bg-yellow-400 text-indigo-900 font-semibold px-6 py-3 rounded hover:bg-yellow-500 transition"
           >
             Đăng ký
