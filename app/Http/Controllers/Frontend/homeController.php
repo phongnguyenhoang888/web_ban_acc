@@ -19,9 +19,11 @@ class homeController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function regmaikl(Request $request)
     {
         //
+        $data = $request->input('email');
+        // dd($data);
     }
 
     /**
