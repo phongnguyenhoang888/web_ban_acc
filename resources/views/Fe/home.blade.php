@@ -3,6 +3,7 @@
 
 
 <section class="w-3/4 pl-6">
+  
     <h1 class="text-3xl font-bold mb-6 text-gray-800">Danh sách tài khoản game</h1>
 
     <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">

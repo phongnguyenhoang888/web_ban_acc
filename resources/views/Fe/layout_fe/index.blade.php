@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SBAY - Bán Tài Khoản Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
+<style>
+    main {
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+    }
+    </style>
 </head>
 <body class="bg-gray-100 min-h-screen flex flex-col">
+
 
   <!-- Header -->
 

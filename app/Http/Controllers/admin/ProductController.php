@@ -35,9 +35,9 @@ class ProductController extends Controller
         $query->where('game', $request->game);
     }
 
-    if ($request->filled('region')) {
-        $query->where('region', $request->region);
-    }
+    // if ($request->filled('region')) {
+    //     $query->where('region', $request->region);
+    // }
 
     // Lấy kết quả phân trang
     $data_acc = $query->orderBy('created_at', 'desc')->paginate(10);
