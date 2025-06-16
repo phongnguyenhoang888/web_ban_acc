@@ -28,6 +28,7 @@ class MailNotifyA extends Mailable
      * 
      */
     public function build(){
+        
         return $this->from('phoongnguyenhoang@gmail.com',"test")
         ->subject($this->data['subject'])
         ->view('/Fe/mail/email_nguoidung')->with("data",$this->data);

@@ -61,7 +61,7 @@
   </div>
 @endif
 
-  <form method="POST">
+  <form method="POST" action="{{ route('register') }}">
     @csrf 
     <div class="mb-3">
       <label for="name" class="form-label">Họ và tên:</label>

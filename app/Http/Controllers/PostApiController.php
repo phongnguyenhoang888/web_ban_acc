@@ -8,7 +8,7 @@ class PostApiController extends Controller
 {
     //
     public function index(){
-        return view('/welcome');
+        return view('/user/login');
     }
 
 

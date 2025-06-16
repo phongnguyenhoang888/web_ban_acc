@@ -12,7 +12,7 @@
     <ul class="flex space-x-8 py-4">
          <li class="relative group">
         <a href="{{url('/Fe/home')}}" class="text-blue-700 font-semibold">HOME</a>        <!-- Submenu cấp 2 -->
-        
+      
       <li class="relative group">
         <a href="#" class="text-blue-700 font-semibold">Game</a>
         <!-- Submenu cấp 2 -->

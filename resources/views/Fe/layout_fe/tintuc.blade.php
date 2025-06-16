@@ -185,6 +185,12 @@
             alt="Đối tác 1"
             class="h-14 object-contain"
           />
+        
+            <img
+            src="{{ asset('FE/image/doitac/maybach.jpg') }}"
+            alt="Đối tác 66"
+            class="h-14 object-contain"
+          />
           <img
             src="{{ asset('FE/image/doitac/mec.png') }}"
             alt="Đối tác 2"
@@ -221,12 +227,13 @@
     <div class="fixed bottom-6 right-6 flex flex-col items-end space-y-4 z-50">
       <!-- Nút chat Zalo (ví dụ) -->
       <a
-        href="https://zalo.me/0815340488"
+        href="https://zalo.me/0399265172"
         target="_blank"
         class="flex items-center space-x-3 bg-green-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-green-700 transition"
       >
+      
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/2/21/Zalo_Icon.svg"
+          src="{{asset('/FE/image/doitac/zalo.png')}}"
           alt="Zalo"
           class="w-6 h-6"
         />

@@ -4,11 +4,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('/user/register');
 });
 
 
-Route::get('/welcome',[App\Http\Controllers\PostApiController::class, 'index']);
+Route::get('/user/login',[App\Http\Controllers\HomeController::class, 'index']);
 
 
 // Route::get('/Admin/Dashcode',[App\Http\Controllers\PostApiController::class, 'index_dash']);
@@ -43,7 +43,8 @@ Route::post('/user/register', [App\Http\Controllers\admin\loginController::class
 Route::get('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'index']);
 
 Route::get('/Fe/mail/emails',[App\Http\Controllers\MailController::class, 'index']);
-Route::get('/Fe/mail/email_nguoidung',[App\Http\Controllers\MailController::class, 'index2']);
+
+
 
 Route::post('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'regmaikl']);
 

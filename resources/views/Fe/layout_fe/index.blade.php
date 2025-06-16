@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SBAY - Bán Tài Khoản Game</title>
+  <title>SHOP ACC - Bán Tài Khoản Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
 <style>
     main {
