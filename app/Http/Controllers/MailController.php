@@ -22,7 +22,7 @@ class MailController extends Controller
     //   dd(vars: $email);
     try{
             Mail::to($email)->send(new MailNotify($data));
-              return redirect()->back()->with('success', __('gửi đon hàng thành công .'));
+              return redirect()->back()->with('success', __('gửi mail thành công .'));
     }catch(Exception $th){
         return response()->json(['sory']);
     }
