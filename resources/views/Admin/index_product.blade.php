@@ -172,8 +172,8 @@
                         <td class="actions">
                             <a href="{{ url('/Admin/XemProduct', $value->id) }}"><button class="btn-view" title="Xem">Xem</button></a>
                             <button class="btn-edit" title="Sửa">Sửa</button>
-                            <button class="btn-delete" title="Xóa"
-                                onclick="if(confirm('Bạn có chắc muốn xóa?')) alert('Xóa thành công');">Xóa</button>
+                           <a href="{{ url('/Admin/xoaproduct', $value->id) }}"> <button  class="btn-delete" title="Xóa"
+                                onclick="if(confirm('Bạn có chắc muốn xóa?')) alert('Xóa thành công');">Xóa</button></a>
                         </td>
                     </tr>
                 @endforeach

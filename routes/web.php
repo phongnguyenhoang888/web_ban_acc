@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\homeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,9 @@ Route::middleware(['auth', 'admin'])->prefix('Admin')->group(function () {
 
     Route::get('/index_product', [App\Http\Controllers\admin\ProductController::class, 'index'])->name(name: 'product');
     Route::get('/XemProduct/{id}',[App\Http\Controllers\admin\ProductController::class, 'show'])->name(name: 'XemProduct');
+    Route::get('/xoaproduct/{id}',[App\Http\Controllers\admin\ProductController::class, 'delete'])->name(name: 'xoaproduct');
+    Route::get('/quan-ly_user/user',[homeController::class, 'sss_user'])->name('quan_ly_ngdung');
+   
 });
 
 

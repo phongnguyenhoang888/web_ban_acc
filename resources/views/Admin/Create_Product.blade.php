@@ -151,7 +151,7 @@
     <input type="text" id="contact" name="contact" placeholder="Số điện thoại hoặc Zalo" required />
 
     <label for="imageUrl">Link hình ảnh minh họa (avatar, skin, vật phẩm)</label>
-    <input type="file" id="imageUrl" name="image" placeholder="https://example.com/image.jpg" />
+    <input type="file" id="imageUrl" name="image[]" multiple  placeholder="https://example.com/image.jpg" />
 
     <button type="submit" name="submit">Đăng bán tài khoản</button>
     </form>

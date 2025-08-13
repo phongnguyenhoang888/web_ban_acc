@@ -5,9 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Mail\MailNotify;
 use App\Mail\MailNotifyA;
+use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Mail;
+
+use Illuminate\Support\Facades\Http;
 
 class homeController extends Controller
 {
@@ -26,24 +30,24 @@ class homeController extends Controller
     public function regmaikl(Request $request)
     {
         //
-          
+
         $data = [
-        'subject' => 'Thư thử nghiệm từ SBAY',
-        'content' => 'Đây là nội dung email <strong>đầy đủ</strong> gửi từ hệ thống.',
-    ];
-          $email = $request->input('email');
+            'subject' => 'Thư thử nghiệm từ SBAY',
+            'content' => 'Đây là nội dung email <strong>đầy đủ</strong> gửi từ hệ thống.',
+        ];
+        $email = $request->input('email');
         // dd($email);
-         //   dd(vars: $email);
-    try{
+        //   dd(vars: $email);
+        try {
             Mail::to($email)->send(new MailNotifyA($data));
-              return redirect()->back()->with('success', __('gửi mail thành công .'));
-    }catch(Exception $th){
-        return response()->json(['sory']);
-    }
+            return redirect()->back()->with('success', __('gửi mail thành công .'));
+        } catch (Exception $th) {
+            return response()->json(['sory']);
+        }
     }
 
 
-   
+
 
     /**
      * Update the specified resource in storage.
@@ -56,8 +60,14 @@ class homeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function sss_user()
     {
         //
+
+        $data = User::all();
+        // dd($data);
+
+
+        return view('/Admin/quan-ly_user/user', compact('data'));
     }
 }

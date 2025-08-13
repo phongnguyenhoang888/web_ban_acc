@@ -70,6 +70,9 @@
     <div class="mb-3">
       <label for="email" class="form-label">Email:</label>
       <input type="email" class="form-control" name="email" id="email" required>
+      @error('email')
+        <div class="text-danger mt-1">{{ $message }}</div>
+    @enderror
     </div>
     <div class="mb-4">
       <label for="password" class="form-label">Mật khẩu:</label>

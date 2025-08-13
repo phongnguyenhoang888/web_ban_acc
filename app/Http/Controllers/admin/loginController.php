@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\RegisterRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\UserRegisteredMail;
 
 use Illuminate\Support\Facades\Session;
 use function Laravel\Prompts\alert;
@@ -29,17 +32,23 @@ class loginController extends Controller
         return view('/user/register'); // Blade file: resources/views/user/register.blade.php
     }
 
-    public function post_regis(Request $request)
+    public function post_regis(RegisterRequest $request)
     {
-
-
-        User::create([
+      //  dd($request->all()); 
+        
+      $user =  User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password), // mã hóa mật khẩu\
             'role' => 1 
             // 1 la user 0 admin 
         ]);
+        $_mail = [
+        'subject' => 'Thông báo đăng ký mới',
+        'user'    => $user
+        ];
+        // gửi mail khi đăng kí thành công
+          Mail::to($user->email)->send(new UserRegisteredMail($_mail));
        
         // 3. Redirect hoặc thông báo
         return redirect('/user/register')->with('success', 'Đăng ký thành công!');
