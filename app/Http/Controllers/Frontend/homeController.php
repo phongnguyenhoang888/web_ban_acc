@@ -12,7 +12,7 @@ use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Mail;
 
 use Illuminate\Support\Facades\Http;
-
+use App\Models\product;
 class homeController extends Controller
 {
     /**
@@ -20,7 +20,16 @@ class homeController extends Controller
      */
     public function index()
     {
-        return view('/Fe/home');
+      $Data = Product::where('status', 'available')
+               ->orderBy('id', 'desc')
+               ->paginate(6);
+
+     
+    foreach ($Data as $value) {
+        $images = json_decode($value->image, true); // chuyển JSON sang mảng
+        $value->image = $images[0] ?? 'default.jpg'; // lấy ảnh đầu tiên hoặc ảnh mặc định
+    }
+        return view('/Fe/home' ,compact('Data'));
         //
     }
 

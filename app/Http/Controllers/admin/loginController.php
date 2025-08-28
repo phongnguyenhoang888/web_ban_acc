@@ -44,7 +44,7 @@ class loginController extends Controller
             // 1 la user 0 admin 
         ]);
         $_mail = [
-        'subject' => 'Thông báo đăng ký mới',
+        'subject' => 'Thông báo User Mới',
         'user'    => $user
         ];
         // gửi mail khi đăng kí thành công
@@ -81,7 +81,7 @@ class loginController extends Controller
             if ($user->role == 0) {
                 return redirect('/Admin/Dashcode');
 
-            }if($user->role == 1 ){
+            }if( $user->role == 1 ){
                  return redirect('/Fe/home');
             }
              else {

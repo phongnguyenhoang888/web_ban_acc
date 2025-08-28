@@ -120,10 +120,10 @@
     <label for="game">Game</label>
     <select id="game" name="game" required>
       <option value="" disabled selected>-- Chọn game --</option>
-      <option value="pubg">PUBG Mobile</option>
-      <option value="lol">Liên Minh Huyền Thoại</option>
-      <option value="freefire">Free Fire</option>
-      <option value="lienquan">Lien Quan</option>
+      <option value="PUBG">PUBG Mobile</option>
+      <option value="LOL">Liên Minh Huyền Thoại</option>
+      <option value="Free Fire">Free Fire</option>
+      <option value="Liên Quân">Lien Quan</option>
     </select>
 
     <label for="accountName">Tên tài khoản (Acc ID / Username)</label>
@@ -145,6 +145,15 @@
       <option value="asia">Châu Á</option>
       <option value="eu">Châu Âu</option>
       <option value="us">Mỹ</option>
+    </select>
+    
+    <label for="loaiacc">Phân Loại ACC</label>
+     <select id="loaiacc" name="loaiacc" required>
+      <option value="" disabled selected>-- Chọn Loại Acc--</option>
+      <option value="REG">REG</option>
+      <option value="LOG">LOG</option>
+      <option value="VIP">VIP</option>
+      <option value="LUXURY">LUXURY</option>
     </select>
 
     <label for="contact">Thông tin liên hệ (SĐT hoặc Zalo)</label>

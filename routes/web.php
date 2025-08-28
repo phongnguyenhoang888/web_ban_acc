@@ -3,9 +3,9 @@
 use App\Http\Controllers\Frontend\homeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Frontend\CartController;
 Route::get('/', function () {
-    return view('/user/register');
+    return view('/Fe/home   ');
 });
 
 
@@ -31,8 +31,10 @@ Route::middleware(['auth', 'admin'])->prefix('Admin')->group(function () {
     Route::get('/XemProduct/{id}',[App\Http\Controllers\admin\ProductController::class, 'show'])->name(name: 'XemProduct');
     Route::get('/xoaproduct/{id}',[App\Http\Controllers\admin\ProductController::class, 'delete'])->name(name: 'xoaproduct');
     Route::get('/quan-ly_user/user',[homeController::class, 'sss_user'])->name('quan_ly_ngdung');
-   
+    Route::get('/quan-ly_user/themsodu/{id}',[App\Http\Controllers\admin\UserController::class, 'add_sodu'])->name('add_sodu');
+    Route::post('/quan-ly_user/themsodu/{id}',[App\Http\Controllers\admin\UserController::class, 'update_sodu'])->name('update_sodu');
 });
+
 
 
 
@@ -44,7 +46,7 @@ Route::get('/user/register', [App\Http\Controllers\admin\loginController::class,
 Route::post('/user/register', [App\Http\Controllers\admin\loginController::class, 'post_regis']);
 
 
-Route::get('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'index']);
+
 
 Route::get('/Fe/mail/emails',[App\Http\Controllers\MailController::class, 'index']);
 
@@ -52,18 +54,22 @@ Route::get('/Fe/mail/emails',[App\Http\Controllers\MailController::class, 'index
 
 Route::post('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'regmaikl']);
 
+Route::get('/Fe/home',[App\Http\Controllers\Frontend\homeController::class, 'index']);
 
 
 
 
-Route::middleware(['auth', 'user'])->prefix('Fe')->group(function () {
+Route::middleware(['auth', 'user',])->prefix('Fe')->group(function () {
     // log out trang FE
    Route::post('/logout', function(){
         Auth::logout();
         return redirect('/Fe/home');
     })->name('log');
 
-
-
+    //
+    Route::get('/thanh_toan/{id}',[App\Http\Controllers\Frontend\CartController::class, 'index'])->name('index');
+    Route::post('/buy_cart/{id}',[App\Http\Controllers\Frontend\CartController::class, 'buy_cart'])->name('buy');
+    Route::post('/checkout/{id}',[CartController::class, 'checkout' ])->name('out_product');
+    Route::get('/lich_su_mua',[CartController::class, 'lich_su_mua_acc'])->name('lichsumuacc');
 
 });

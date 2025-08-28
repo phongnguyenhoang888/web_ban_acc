@@ -9,7 +9,10 @@
 
   <style>
     body {
-      background: linear-gradient(135deg, #6e8efb, #a777e3);
+    background-image: url('/FE/image/banner.png');
+ background-repeat: no-repeat;
+   background-size: cover;
+      /* background: linear-gradient(135deg, #16e8efb, #a777e3); */
       height: 100vh;
       display: flex;
       align-items: center;
@@ -23,12 +26,18 @@
       width: 100%;
     }
     .btn-success {
-      background-color: #6fcf97;
+      background-color: #0d41eeff;
       border: none;
       font-weight: bold;
     }
+    #main_ko {
+        border-radius: 40px;
+        margin-right: 800px;
+        background: linear-gradient(to right, #85dbf3ff, #80b2eeff); /* Chuyển màu xanh */
+    }
     .btn-success:hover {
-      background-color: #4ec07b;
+      color: #0abcf1ff;
+      background-color: #003366;
     }
   </style>
 </head>
@@ -45,23 +54,23 @@
   </div>
 @endif -->
 
-<div class="card bg-white">
+<div id="main_ko" class="yuhs card bg-white">
   <h3 class="text-center mb-4">Đăng ký</h3>
   @if (session('success'))
   <div class="alert alert-success alert-dismissible fade show" role="alert">
     {{ session('success') }}
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-@endif
+  @endif
 
-@if (session('error'))
-  <div class="alert alert-danger alert-dismissible fade show" role="alert">
-    {{ session('error') }}
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
-@endif
+  @if (session('error'))
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      {{ session('error') }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  @endif
 
-  <form method="POST" action="{{ route('register') }}">
+  <form class="" method="POST" action="{{ route('register') }}">
     @csrf 
     <div class="mb-3">
       <label for="name" class="form-label">Họ và tên:</label>

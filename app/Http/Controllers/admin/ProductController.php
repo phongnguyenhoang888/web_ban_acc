@@ -100,7 +100,9 @@ class ProductController extends Controller
         //filled('sale') kiểm tra xem trường sale có tồn tại và không rỗng (NULL, "" hoặc false).
         //Nếu sale không có giá trị, Laravel sẽ gán 0.
         $my_product->description = $request->input('description');
+
         $my_product->region = $request->input('region');
+        $my_product->category = $request->input('loaiacc');
         $my_product->contact = $request->input('contact');
         $my_product->save();
 

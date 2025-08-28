@@ -28,7 +28,7 @@
 
       <!-- Thông tin liên hệ -->
       <div class="mb-8 md:mb-0 md:w-1/3">
-        <h3 class="text-white text-xl font-semibold mb-4">Liên hệ SBAY Việt Nam</h3>
+        <h3 class="text-white text-xl font-semibold mb-4">Liên hệ ShopACC Việt Nam</h3>
         <p>🏢 Địa chỉ: Thôn Nghĩa Tây, Xã Đại Nghĩa, Huyện Đại Lộc, Tỉnh Quảng Nam</p>
         <p>📞 Hotline: <a href="tel:0815340488" class="text-indigo-400 hover:underline">0399265172</a></p>
         <p>✉️ Email: <a href="mailto:support@sbay.vn" class="text-indigo-400 hover:underline">phoongnguyenhoang@gmail.com</a></p>

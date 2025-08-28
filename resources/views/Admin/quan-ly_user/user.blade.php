@@ -62,26 +62,33 @@
                                             <th scope="col">Tên Người Dùng</th>
                                             <th scope="col">Email</th>
                                             <th scope="col">Role</th>
+                                            <th scope="col">Số Dư</th>
                                             <th scope="col">Thời gian </th>
                                         </tr>
                                     </thead>
-                                   
-                                    
+
+
                                     <tbody>
-                                         @foreach ($data as $value )
-                                        
+                                        @foreach ($data as $value )
+
                                         <tr>
                                             <th scope="row">{{$value->id}}</th>
                                             <td>{{$value->name}}</td>
                                             <td>{{$value->email}}</td>
                                             <td>{{$value->role}}</td>
-                                           <td>{{ $value->created_at->format('d/m/Y') }}</td>
+                                            <td>
+                                                {{ $value->so_du }}
+                                                <a href="{{ route('add_sodu', $value->id ) }}"> <button type="submit" class="btn btn-sm btn-success ms-2">Thêm</button></a>
+                                            </td>
+
+
+                                            <td>{{ $value->created_at->format('d/m/Y') }}</td>
 
                                         </tr>
-                                         @endforeach
-                                         
+                                        @endforeach
+
                                     </tbody>
-                                 
+
                                 </table>
                             </div>
 
@@ -108,7 +115,7 @@
         <!-- ============================================================== -->
         <!-- footer -->
         <!-- ============================================================== -->
-       
+
         <!-- ============================================================== -->
         <!-- End footer -->
         <!-- ============================================================== -->
